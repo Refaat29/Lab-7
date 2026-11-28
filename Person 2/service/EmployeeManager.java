@@ -161,4 +161,33 @@ public class EmployeeManager {
     public List<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }
+    // ====================s4=====================
+
+    public Employee findById(int id) {
+        int index = findIndexById(id);
+        return index == -1 ? null : employees.get(index);
+    }
+
+    public List<Employee> searchByDepartment(String departmentName) {
+        List<Employee> result = new ArrayList<>();
+        if (departmentName == null)
+            return result;
+        String key = departmentName.trim();
+        for (Employee employee : employees)
+            if (employee.getDepartment() != null
+                    && employee.getDepartment().getName().equalsIgnoreCase(key))
+                result.add(employee);
+        return result;
+    }
+
+    public List<Employee> searchByName(String name) {
+        List<Employee> result = new ArrayList<>();
+        if (name == null)
+            return result;
+        String key = name.trim().toLowerCase();
+        for (Employee employee : employees)
+            if (employee.getFullName().toLowerCase().contains(key))
+                result.add(employee);
+        return result;
+    }    
 }
