@@ -189,5 +189,5 @@ public class EmployeeManager {
             if (employee.getFullName().toLowerCase().contains(key))
                 result.add(employee);
         return result;
-    }    
+    }
 }
