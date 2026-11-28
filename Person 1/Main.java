@@ -5,7 +5,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import gui.LoginFrame;
-import io.FileHandler;
 import service.AuthService;
 import service.DepartmentManager;
 import service.EmployeeManager;
