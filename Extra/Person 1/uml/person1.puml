@@ -1,0 +1,148 @@
+@startuml Person1
+title Lab 7 EMS - Person 1 Class Diagram
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package model {
+  class Department implements Serializable {
+    - id: int
+    - name: String
+    + Department(id: int, name: String)
+    + getId(): int
+    + getName(): String
+    + setName(name: String): void
+    + toString(): String
+  }
+
+  enum EmployeeType {
+    FULL_TIME
+    PART_TIME
+    - displayName: String
+    + getDisplayName(): String
+    + toString(): String
+  }
+
+  abstract class Employee implements Serializable {
+    - id: int
+    - fullName: String
+    - age: int
+    - position: String
+    - department: Department
+    + Employee(id, fullName, age, position, department)
+    + getId(): int
+    + getFullName(): String
+    + getAge(): int
+    + getPosition(): String
+    + getDepartment(): Department
+    + setId(id: int): void
+    + setFullName(fullName: String): void
+    + setAge(age: int): void
+    + setPosition(position: String): void
+    + setDepartment(department: Department): void
+    {abstract} + calculateSalary(): double
+    {abstract} + getEmployeeType(): String
+    + toString(): String
+  }
+
+  class FullTimeEmployee {
+    - basicSalary: double
+    - bonus: double
+    + FullTimeEmployee(id, fullName, age, position, department, basicSalary, bonus)
+    + getBasicSalary(): double
+    + getBonus(): double
+    + setBasicSalary(basicSalary: double): void
+    + setBonus(bonus: double): void
+    + calculateSalary(): double
+    + getEmployeeType(): String
+  }
+
+  class PartTimeEmployee {
+    - hourlyRate: double
+    - hoursWorked: double
+    + PartTimeEmployee(id, fullName, age, position, department, hourlyRate, hoursWorked)
+    + getHourlyRate(): double
+    + getHoursWorked(): double
+    + setHourlyRate(hourlyRate: double): void
+    + setHoursWorked(hoursWorked: double): void
+    + calculateSalary(): double
+    + getEmployeeType(): String
+  }
+}
+
+package service {
+  class AuthService {
+    - {static} USERNAME: String
+    - {static} PASSWORD: String
+    + login(username: String, password: String): boolean
+  }
+}
+
+package gui {
+  class LoginFrame {
+    - usernameField: JTextField
+    - passwordField: JPasswordField
+    - loginButton: JButton
+    - exitButton: JButton
+    - authService: AuthService
+    - employeeManager: EmployeeManager
+    - departmentManager: DepartmentManager
+    + LoginFrame(authService, employeeManager, departmentManager)
+    - buildUi(): void
+    - handleLogin(): void
+  }
+
+  class MainFrame {
+    - cardLayout: CardLayout
+    - contentPanel: JPanel
+    - employeeManager: EmployeeManager
+    - departmentManager: DepartmentManager
+    - pageTitle: JLabel
+    - employeeCount: JLabel
+    - departmentCount: JLabel
+    - addEmployeePanel: AddEmployeePanel
+    - viewEmployeesPanel: ViewEmployeesPanel
+    - searchUpdatePanel: SearchUpdatePanel
+    - departmentPanel: DepartmentPanel
+    + MainFrame(employeeManager, departmentManager)
+    + showPanel(panelName: String): void
+    - handleLogout(): void
+  }
+}
+
+class EmployeeManager <<team module>>
+class DepartmentManager <<team module>>
+class FileHandler <<team module>>
+class AddEmployeePanel <<team module>>
+class ViewEmployeesPanel <<team module>>
+class SearchUpdatePanel <<team module>>
+class DepartmentPanel <<team module>>
+
+class Main {
+  + {static} main(args: String[]): void
+}
+
+FullTimeEmployee --|> Employee
+PartTimeEmployee --|> Employee
+Employee "*" --> "1" Department : belongs to
+FullTimeEmployee ..> EmployeeType
+PartTimeEmployee ..> EmployeeType
+LoginFrame --> AuthService
+LoginFrame ..> EmployeeManager : team module
+LoginFrame ..> DepartmentManager : team module
+MainFrame ..> EmployeeManager : team module
+MainFrame ..> DepartmentManager : team module
+MainFrame --> AddEmployeePanel
+MainFrame --> ViewEmployeesPanel
+MainFrame --> SearchUpdatePanel
+MainFrame --> DepartmentPanel
+Main ..> FileHandler : team module
+Main ..> EmployeeManager : team module
+Main ..> DepartmentManager : team module
+Main --> LoginFrame : opens after loading
+LoginFrame --> MainFrame : opens after sign-in
+
+note bottom
+  EmployeeManager, DepartmentManager, and FileHandler are implemented by other team members.
+  MainFrame hosts the Add, View, Search/Update, and Department panels supplied by the team.
+end note
+@enduml

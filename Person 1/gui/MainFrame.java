@@ -173,7 +173,7 @@ public class MainFrame extends JFrame {
         JPanel card = new JPanel(new BorderLayout(0, 10));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 4, 0, 0, accent),
+                BorderFactory.createLineBorder(new Color(210, 214, 222)),
                 BorderFactory.createEmptyBorder(20, 22, 20, 22)));
         JLabel caption = new JLabel(title);
         caption.setForeground(new Color(94, 108, 130));

@@ -1,0 +1,7 @@
+*.class
+/out/
+/data/
+*.log
+bin/
+out/
+data/
